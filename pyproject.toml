@@ -35,6 +35,12 @@ dependencies = [
     # >=2021.11.10: floor for finditer(..., timeout=...) support, which app/search/grep.py's
     # per-request match budget depends on.
     "regex>=2021.11.10",
+    # Floor at >=2026.10.19: Databricks Apps installs with Databricks-managed Python
+    # constraints that require certifi>=2026.10.19, and an older pin in app/requirements.txt
+    # fails the install before the MCP app starts (issue #130). certifi is only transitive
+    # (httpx/httpcore/requests), and uv.lock is gitignored, so a stale local lock would
+    # re-export an old pin; this floor also flows through the wheel into webui/uv.lock.
+    "certifi>=2026.10.19",
 ]
 
 # webui/ is a SEPARATE deploy artifact from the MCP app: it imports app.* from a
